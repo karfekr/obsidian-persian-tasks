@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
-import { it, expect, vi } from "vitest";
-import Tasks, { Settings } from "../src/main";
 import type { App, PluginManifest } from "obsidian";
+import { expect, it, vi } from "vitest";
+import PersianTasksPlugin, { SettingsTab } from "../src/main";
+import { installObsidianDomHelpers } from "./helpers/dom";
+
 const controls = vi.hoisted(
   () =>
     new Map<
@@ -13,6 +15,7 @@ const controls = vi.hoisted(
       }
     >(),
 );
+
 vi.mock("obsidian", () => {
   class Setting {
     label = "";
@@ -22,6 +25,9 @@ vi.mock("obsidian", () => {
       controls.set(name, this);
       return this;
     }
+    setClass() {
+      return this;
+    }
     setDesc() {
       return this;
     }
@@ -29,6 +35,15 @@ vi.mock("obsidian", () => {
       return this;
     }
     setButtonText() {
+      return this;
+    }
+    setDisabled() {
+      return this;
+    }
+    setIcon() {
+      return this;
+    }
+    setTooltip() {
       return this;
     }
     onClick() {
@@ -47,59 +62,149 @@ vi.mock("obsidian", () => {
       return this;
     }
     addText(cb: (c: Setting) => void) {
+      Object.assign(this, { inputEl: document.createElement("input") });
       cb(this);
       return this;
     }
     addButton = this.addText;
+    addExtraButton = this.addText;
     addToggle = this.addText;
     addDropdown = this.addText;
   }
+
+  class ButtonComponent {
+    buttonEl = document.createElement("button");
+    constructor(parent: HTMLElement) {
+      this.buttonEl.type = "button";
+      parent.append(this.buttonEl);
+    }
+    setButtonText(label: string) {
+      this.buttonEl.textContent = label;
+      return this;
+    }
+    setCta() {
+      this.buttonEl.classList.add("mod-cta");
+      return this;
+    }
+    setWarning() {
+      this.buttonEl.classList.add("mod-warning");
+      return this;
+    }
+    onClick(cb: () => void) {
+      this.buttonEl.addEventListener("click", cb);
+      return this;
+    }
+  }
+
   return {
     Setting,
-    Plugin: class {},
+    ButtonComponent,
+    Modal: class {},
+    Notice: class {},
+    AbstractInputSuggest: class {},
+    Plugin: class {
+      app: App;
+      constructor(app: App) {
+        this.app = app;
+      }
+    },
     PluginSettingTab: class {},
     ItemView: class {},
     TFile: class {},
     TFolder: class {},
+    setIcon: (el: HTMLElement, name: string) => {
+      el.setAttribute("data-icon", name);
+    },
+    setTooltip: (el: HTMLElement, text: string) => {
+      el.setAttribute("aria-description", text);
+    },
+    prepareFuzzySearch: () => () => null,
   };
 });
-it("keeps a path draft across language changes and persists the edited profile", async () => {
-  const plugin = new Tasks({} as App, {} as PluginManifest);
+
+it("renders all settings on a single page without tabs and keeps a path draft across language changes", async () => {
+  installObsidianDomHelpers();
+  controls.clear();
+
+  const plugin = new PersianTasksPlugin({} as App, {} as PluginManifest);
   const original = { name: "A", folder: "Daily", fa: true };
   plugin.config.profiles = [original];
   plugin.config.fa = false;
+  plugin.applyLocale();
   plugin.index.reset = vi.fn();
   const saved = vi.fn(async () => {});
   plugin.saveData = saved;
-  const tab = new Settings(plugin);
+
+  const tab = new SettingsTab(plugin);
   const root = document.createElement("div");
-  Object.assign(root, {
-    empty: () => root.replaceChildren(),
-    createEl: (tag: string, opts: { text?: string }) => {
-      const el = document.createElement(tag);
-      el.textContent = opts?.text ?? "";
-      root.append(el);
-      return el;
-    },
-  });
   Object.assign(tab, { containerEl: root });
-  tab.edit(original);
+
+  tab.display();
   expect(root.dir).toBe("ltr");
+  expect(root.querySelector(".pt-settings-tabs")).toBeNull();
+  expect(root.querySelector('[role="group"]')).toBeNull();
   expect(controls.get("Language")?.options?.fa).toBe("Persian");
+  expect(controls.get("Daily folder pattern")).toBeDefined();
+
+  tab.edit(original);
   controls.get("Daily folder pattern")?.change?.("Journal/[jYYYY]");
+
+  // Language control and profile editor remain visible together on the same page
+  expect(controls.get("Language")).toBeDefined();
   controls.get("Language")?.change?.("fa");
   expect(root.dir).toBe("rtl");
+  expect(root.querySelector(".pt-settings-tabs")).toBeNull();
+
+  // Draft persists immediately after language change on the same page
   expect(controls.get("الگوی پوشه روزانه")?.value).toBe("Journal/[jYYYY]");
   expect(original.folder).toBe("Daily");
-  root.querySelectorAll("button")[1].click();
+
+  // Save edited profile
+  const saveBtn = Array.from(root.querySelectorAll("button")).find(
+    (btn) => btn.textContent === "ذخیره تغییرات",
+  );
+  expect(saveBtn).toBeDefined();
+  saveBtn?.click();
+
   await vi.waitFor(() => expect(saved).toHaveBeenCalledTimes(2));
   expect(saved).toHaveBeenLastCalledWith({
     fa: true,
-    read: false,
     active: 0,
     profiles: [{ ...original, folder: "Journal/[jYYYY]" }],
   });
   expect(plugin.index.reset).toHaveBeenLastCalledWith(
     plugin.config.profiles[0],
+  );
+});
+
+it("shows the Calendar-managed banner directly below sync settings without tabs", () => {
+  installObsidianDomHelpers();
+  controls.clear();
+
+  const data = {
+    dailyNoteFormat: "YYYY-MM-DD",
+    weekCalculation: "jalali-first-week-start",
+    activeProfile: { id: "1" },
+    profiles: [{ id: "1", name: "Daily", notes: { dailyNotesPath: "Daily" } }],
+  };
+  const app = {
+    plugins: { getPlugin: () => ({ api: { getNoteSettings: () => data } }) },
+  } as unknown as App;
+
+  const plugin = new PersianTasksPlugin(app, {} as PluginManifest);
+  plugin.config.fa = false;
+  plugin.config.followCalendar = true;
+  plugin.applyLocale();
+
+  const tab = new SettingsTab(plugin);
+  const root = document.createElement("div");
+  Object.assign(tab, { containerEl: root });
+
+  tab.display();
+  expect(root.querySelector(".pt-settings-tabs")).toBeNull();
+  expect(controls.get("Language")).toBeDefined();
+  expect(controls.get("Use Persian Calendar profiles")).toBeDefined();
+  expect(root.querySelector(".pt-settings-banner")?.textContent).toContain(
+    "Turn off synchronization above",
   );
 });

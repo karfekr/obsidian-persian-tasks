@@ -51,12 +51,12 @@
 
 <div align="center">
 
-| الگوی پوشه | الگوی نام فایل | نتیجه برای ۱ فروردین ۱۴۰۴ (۲۱ مارس ۲۰۲۵) |
-| --- | --- | --- |
-| <code dir="ltr">Daily</code> | <code dir="ltr">jYYYY-jMM-jDD</code> | <code dir="ltr">Daily/1404-01-01.md</code> |
-| <code dir="ltr">Journal/[jYYYY]/[jMMMM]</code> | <code dir="ltr">jDD</code> | <code dir="ltr">Journal/1404/Farvardin/01.md</code> |
-| <code dir="ltr">Journal/[YYYY]/[MM]</code> | <code dir="ltr">[Day] DD</code> | <code dir="ltr">Journal/2025/03/Day 21.md</code> |
-| <code dir="ltr">Notes/[jYYYY]</code> | <code dir="ltr">YYYY-MM-DD</code> | <code dir="ltr">Notes/1404/2025-03-21.md</code> |
+| الگوی پوشه                                     | الگوی نام فایل                       | نتیجه برای ۱ فروردین ۱۴۰۴ (۲۱ مارس ۲۰۲۵)            |
+| ---------------------------------------------- | ------------------------------------ | --------------------------------------------------- |
+| <code dir="ltr">Daily</code>                   | <code dir="ltr">jYYYY-jMM-jDD</code> | <code dir="ltr">Daily/1404-01-01.md</code>          |
+| <code dir="ltr">Journal/[jYYYY]/[jMMMM]</code> | <code dir="ltr">jDD</code>           | <code dir="ltr">Journal/1404/Farvardin/01.md</code> |
+| <code dir="ltr">Journal/[YYYY]/[MM]</code>     | <code dir="ltr">[Day] DD</code>      | <code dir="ltr">Journal/2025/03/Day 21.md</code>    |
+| <code dir="ltr">Notes/[jYYYY]</code>           | <code dir="ltr">YYYY-MM-DD</code>    | <code dir="ltr">Notes/1404/2025-03-21.md</code>     |
 
 </div>
 
@@ -68,13 +68,13 @@
 
 <div dir="ltr">
 
-````markdown
+```markdown
 - [ ] Prepare quarterly review
-  Collect metrics from Q3 and Q4 notes.
-  Share the draft before Thursday.
+      Collect metrics from Q3 and Q4 notes.
+      Share the draft before Thursday.
   - [ ] Export usage summary
   - [x] Verify baseline numbers
-````
+```
 
 </div>
 
@@ -84,27 +84,27 @@
 
 <div align="center">
 
-| اولویت | نشانگر Markdown | متغیر رنگی ابسیدین |
-| --- | :---: | --- |
-| بالاترین | `🔺` | <code dir="ltr">--color-red</code> |
-| بالا | `⏫` | <code dir="ltr">--color-orange</code> |
-| متوسط | `🔼` | <code dir="ltr">--color-yellow</code> |
-| پایین | `🔽` | <code dir="ltr">--color-blue</code> |
-| پایین‌ترین | `⏬` | <code dir="ltr">--color-cyan</code> |
-| عادی | _(بدون نشانگر)_ | حاشیهٔ خنثای چک‌باکس |
+| اولویت    | نشانگر Markdown | متغیر رنگی ابسیدین                    |
+| --------- | :-------------: | ------------------------------------- |
+| بالاترین   |      `🔺`       | <code dir="ltr">--color-red</code>    |
+| بالا       |      `⏫`       | <code dir="ltr">--color-orange</code> |
+| متوسط     |      `🔼`       | <code dir="ltr">--color-yellow</code> |
+| پایین     |      `🔽`       | <code dir="ltr">--color-blue</code>   |
+| پایین‌ترین |      `⏬`       | <code dir="ltr">--color-cyan</code>   |
+| عادی      | _(بدون نشانگر)_ | حاشیهٔ خنثای چک‌باکس                    |
 
 </div>
 
 <div dir="ltr">
 
-````markdown
+```markdown
 - [ ] Fix production login issue 🔺
 - [ ] Review release checklist ⏫
 - [ ] Update onboarding docs 🔼
 - [ ] Tidy archive folder 🔽
 - [ ] Explore optional refactor ⏬
 - [ ] Standard daily task
-````
+```
 
 </div>
 
@@ -130,10 +130,10 @@
 
 <div dir="ltr">
 
-````markdown
+```markdown
 - [ ] Launch beta 🚀 ⏫ 📅 2026-12-25 🔁 every week 🆔 beta-1 #release
-  Coordinate final QA checklist for 2026-12-25.
-````
+      Coordinate final QA checklist for 2026-12-25.
+```
 
 </div>
 
@@ -161,10 +161,10 @@
 
 <div align="center">
 
-| متد API عمومی | حداقل نسخهٔ سازگار | قابلیت واگذارشده |
-| --- | :---: | --- |
-| <code dir="ltr">apiV1.executeToggleTaskDoneCommand()</code> | <code dir="ltr">7.2.0</code> | تغییر وضعیت‌های سفارشی، درج تاریخ تکمیل/لغو، پردازش <code dir="ltr">onCompletion</code> و تولید خط تسک تکراری |
-| <code dir="ltr">apiV1.queryTasks()</code> | <code dir="ltr">8.7.0</code> | تفسیر اولویت، وضعیت‌های سفارشی (<code dir="ltr">TODO</code>، <code dir="ltr">IN_PROGRESS</code>، <code dir="ltr">ON_HOLD</code>، <code dir="ltr">CANCELLED</code>، <code dir="ltr">DONE</code>، <code dir="ltr">NON_TASK</code>)، تاریخ‌ها، اطلاعات تکرار/شناسه و عنوان تمیز تسک (<code dir="ltr">ReadOnlyTask.description</code>) |
+| متد API عمومی                                               |      حداقل نسخهٔ سازگار       | قابلیت واگذارشده                                                                                                                                                                                                                                                                                                                |
+| ----------------------------------------------------------- | :--------------------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <code dir="ltr">apiV1.executeToggleTaskDoneCommand()</code> | <code dir="ltr">7.2.0</code> | تغییر وضعیت‌های سفارشی، درج تاریخ تکمیل/لغو، پردازش <code dir="ltr">onCompletion</code> و تولید خط تسک تکراری                                                                                                                                                                                                                    |
+| <code dir="ltr">apiV1.queryTasks()</code>                   | <code dir="ltr">8.7.0</code> | تفسیر اولویت، وضعیت‌های سفارشی (<code dir="ltr">TODO</code>، <code dir="ltr">IN_PROGRESS</code>، <code dir="ltr">ON_HOLD</code>، <code dir="ltr">CANCELLED</code>، <code dir="ltr">DONE</code>، <code dir="ltr">NON_TASK</code>)، تاریخ‌ها، اطلاعات تکرار/شناسه و عنوان تمیز تسک (<code dir="ltr">ReadOnlyTask.description</code>) |
 
 </div>
 
@@ -172,16 +172,16 @@
 
 <div align="center">
 
-| قابلیت | حالت مستقل | با <span dir="ltr">Tasks</span> (<code dir="ltr">&gt;= 7.2.0</code>) | با <span dir="ltr">Tasks</span> (<code dir="ltr">&gt;= 8.7.0</code>) |
-| --- | :---: | :---: | :---: |
-| کشف یادداشت روزانه، سلسله‌مراتب و توضیحات | بله | بله | بله |
-| گروه‌ها و زیرتسک‌های بازشونده | بله | بله | بله |
-| تشخیص اولویت و حاشیهٔ رنگی چک‌باکس | بله | بله | بله (از طریق <code dir="ltr">queryTasks</code>) |
-| مخفی‌سازی فراداده‌های شناخته‌شده | بله (مبتنی بر گرامر) | بله (مبتنی بر گرامر) | بله (<code dir="ltr">ReadOnlyTask.description</code> + جایگزین امن) |
-| وضعیت‌های سفارشی (مانند <code dir="ltr">[/]</code> و <code dir="ltr">[-]</code>) | خیر (فقط <code dir="ltr">[ ]</code> / <code dir="ltr">[x]</code>) | فقط هنگام تیک زدن | بله |
-| درج تاریخ تکمیل / لغو هنگام تغییر وضعیت | خیر | بله | بله |
-| تولید رخداد بعدی تسک‌های تکراری | خیر | بله | بله |
-| رد شدن ایمن از <code dir="ltr">DONE</code> و <code dir="ltr">CANCELLED</code> در تکمیل بازگشتی | فقط <code dir="ltr">DONE</code> | فقط <code dir="ltr">DONE</code> | <code dir="ltr">DONE</code> و <code dir="ltr">CANCELLED</code> |
+| قابلیت                                                                                         |                            حالت مستقل                             | با <span dir="ltr">Tasks</span> (<code dir="ltr">&gt;= 7.2.0</code>) | با <span dir="ltr">Tasks</span> (<code dir="ltr">&gt;= 8.7.0</code>) |
+| ---------------------------------------------------------------------------------------------- | :---------------------------------------------------------------: | :------------------------------------------------------------------: | :------------------------------------------------------------------: |
+| کشف یادداشت روزانه، سلسله‌مراتب و توضیحات                                                       |                                بله                                |                                 بله                                  |                                 بله                                  |
+| گروه‌ها و زیرتسک‌های بازشونده                                                                    |                                بله                                |                                 بله                                  |                                 بله                                  |
+| تشخیص اولویت و حاشیهٔ رنگی چک‌باکس                                                               |                                بله                                |                                 بله                                  |           بله (از طریق <code dir="ltr">queryTasks</code>)            |
+| مخفی‌سازی فراداده‌های شناخته‌شده                                                                  |                       بله (مبتنی بر گرامر)                        |                         بله (مبتنی بر گرامر)                         | بله (<code dir="ltr">ReadOnlyTask.description</code> + جایگزین امن)  |
+| وضعیت‌های سفارشی (مانند <code dir="ltr">[/]</code> و <code dir="ltr">[-]</code>)                | خیر (فقط <code dir="ltr">[ ]</code> / <code dir="ltr">[x]</code>) |                          فقط هنگام تیک زدن                           |                                 بله                                  |
+| درج تاریخ تکمیل / لغو هنگام تغییر وضعیت                                                        |                                خیر                                |                                 بله                                  |                                 بله                                  |
+| تولید رخداد بعدی تسک‌های تکراری                                                                 |                                خیر                                |                                 بله                                  |                                 بله                                  |
+| رد شدن ایمن از <code dir="ltr">DONE</code> و <code dir="ltr">CANCELLED</code> در تکمیل بازگشتی |                  فقط <code dir="ltr">DONE</code>                  |                   فقط <code dir="ltr">DONE</code>                    |    <code dir="ltr">DONE</code> و <code dir="ltr">CANCELLED</code>    |
 
 </div>
 

@@ -49,12 +49,12 @@ Each profile defines a **folder pattern** and a **filename pattern** (without `.
 
 <div align="center">
 
-| Folder pattern | Filename pattern | Example for March 21, 2025 |
-| --- | --- | --- |
-| `Daily` | `jYYYY-jMM-jDD` | `Daily/1404-01-01.md` |
-| `Journal/[jYYYY]/[jMMMM]` | `jDD` | `Journal/1404/Farvardin/01.md` |
-| `Journal/[YYYY]/[MM]` | `[Day] DD` | `Journal/2025/03/Day 21.md` |
-| `Notes/[jYYYY]` | `YYYY-MM-DD` | `Notes/1404/2025-03-21.md` |
+| Folder pattern            | Filename pattern | Example for March 21, 2025     |
+| ------------------------- | ---------------- | ------------------------------ |
+| `Daily`                   | `jYYYY-jMM-jDD`  | `Daily/1404-01-01.md`          |
+| `Journal/[jYYYY]/[jMMMM]` | `jDD`            | `Journal/1404/Farvardin/01.md` |
+| `Journal/[YYYY]/[MM]`     | `[Day] DD`       | `Journal/2025/03/Day 21.md`    |
+| `Notes/[jYYYY]`           | `YYYY-MM-DD`     | `Notes/1404/2025-03-21.md`     |
 
 </div>
 
@@ -64,13 +64,13 @@ Together, the folder and filename patterns must identify a complete Jalali or Gr
 
 ### Nested tasks and multiline descriptions
 
-````markdown
+```markdown
 - [ ] Prepare quarterly review
-  Collect metrics from Q3 and Q4 notes.
-  Share the draft before Thursday.
+      Collect metrics from Q3 and Q4 notes.
+      Share the draft before Thursday.
   - [ ] Export usage summary
   - [x] Verify baseline numbers
-````
+```
 
 ### Priority markers and checkbox visualization
 
@@ -78,25 +78,25 @@ Priority recognition works in standalone mode as well as when integrated with Ob
 
 <div align="center">
 
-| Priority | Markdown marker | Obsidian CSS variable |
-| --- | :---: | --- |
-| Highest | `🔺` | `--color-red` |
-| High | `⏫` | `--color-orange` |
-| Medium | `🔼` | `--color-yellow` |
-| Low | `🔽` | `--color-blue` |
-| Lowest | `⏬` | `--color-cyan` |
-| Normal | _(none)_ | Neutral checkbox border |
+| Priority | Markdown marker | Obsidian CSS variable   |
+| -------- | :-------------: | ----------------------- |
+| Highest  |      `🔺`       | `--color-red`           |
+| High     |      `⏫`       | `--color-orange`        |
+| Medium   |      `🔼`       | `--color-yellow`        |
+| Low      |      `🔽`       | `--color-blue`          |
+| Lowest   |      `⏬`       | `--color-cyan`          |
+| Normal   |    _(none)_     | Neutral checkbox border |
 
 </div>
 
-````markdown
+```markdown
 - [ ] Fix production login issue 🔺
 - [ ] Review release checklist ⏫
 - [ ] Update onboarding docs 🔼
 - [ ] Tidy archive folder 🔽
 - [ ] Explore optional refactor ⏬
 - [ ] Standard daily task
-````
+```
 
 Markers inside inline code, wikilinks, or Markdown links are treated as literal text and ignored. Original document order is always preserved within the **Open** and **Completed** groups—tasks are never reordered by priority.
 
@@ -118,10 +118,10 @@ Ordinary emojis (such as `🚀`, `🎉`, or standalone `✅`/`📅`/`🔁`/`🏁
 
 For example, this Markdown line:
 
-````markdown
+```markdown
 - [ ] Launch beta 🚀 ⏫ 📅 2026-12-25 🔁 every week 🆔 beta-1 #release
-  Coordinate final QA checklist for 2026-12-25.
-````
+      Coordinate final QA checklist for 2026-12-25.
+```
 
 displays cleanly in the sidebar as:
 
@@ -149,10 +149,10 @@ Persian Tasks detects [Obsidian Tasks](https://github.com/obsidian-tasks-group/o
 
 <div align="center">
 
-| Public API method | Minimum Obsidian Tasks version | Delegated behavior |
-| --- | :---: | --- |
-| `apiV1.executeToggleTaskDoneCommand()` | `7.2.0` | Custom status transitions, completion/cancellation dates, `onCompletion`, and recurring task line generation |
-| `apiV1.queryTasks()` | `8.7.0` | Priority interpretation, custom statuses (`TODO`, `IN_PROGRESS`, `ON_HOLD`, `CANCELLED`, `DONE`, `NON_TASK`), structured task dates, recurrence/ID metadata, and clean single-line task titles (`ReadOnlyTask.description`) |
+| Public API method                      | Minimum Obsidian Tasks version | Delegated behavior                                                                                                                                                                                                          |
+| -------------------------------------- | :----------------------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apiV1.executeToggleTaskDoneCommand()` |            `7.2.0`             | Custom status transitions, completion/cancellation dates, `onCompletion`, and recurring task line generation                                                                                                                |
+| `apiV1.queryTasks()`                   |            `8.7.0`             | Priority interpretation, custom statuses (`TODO`, `IN_PROGRESS`, `ON_HOLD`, `CANCELLED`, `DONE`, `NON_TASK`), structured task dates, recurrence/ID metadata, and clean single-line task titles (`ReadOnlyTask.description`) |
 
 </div>
 
@@ -160,16 +160,16 @@ Persian Tasks detects [Obsidian Tasks](https://github.com/obsidian-tasks-group/o
 
 <div align="center">
 
-| Capability | Standalone | With Obsidian Tasks (`>= 7.2.0`) | With Obsidian Tasks (`>= 8.7.0`) |
-| --- | :---: | :---: | :---: |
-| Daily-note Markdown discovery, hierarchy & descriptions | Yes | Yes | Yes |
-| Collapsible groups & subtasks | Yes | Yes | Yes |
-| Priority marker recognition & checkbox border | Yes | Yes | Yes (delegated via `queryTasks`) |
-| Hide recognized Tasks metadata | Yes (grammar-scoped) | Yes (grammar-scoped) | Yes (`ReadOnlyTask.description` + fallback) |
-| Custom statuses (e.g. `[/]`, `[-]`) | No (`[ ]` / `[x]` only) | Toggle only | Yes |
-| Completion / cancellation dates on toggle | No | Yes | Yes |
-| Recurring task line generation | No | Yes | Yes |
-| Safe recursive completion skipping `DONE` / `CANCELLED` | `DONE` only | `DONE` only | `DONE` & `CANCELLED` |
+| Capability                                              |       Standalone        | With Obsidian Tasks (`>= 7.2.0`) |      With Obsidian Tasks (`>= 8.7.0`)       |
+| ------------------------------------------------------- | :---------------------: | :------------------------------: | :-----------------------------------------: |
+| Daily-note Markdown discovery, hierarchy & descriptions |           Yes           |               Yes                |                     Yes                     |
+| Collapsible groups & subtasks                           |           Yes           |               Yes                |                     Yes                     |
+| Priority marker recognition & checkbox border           |           Yes           |               Yes                |      Yes (delegated via `queryTasks`)       |
+| Hide recognized Tasks metadata                          |  Yes (grammar-scoped)   |       Yes (grammar-scoped)       | Yes (`ReadOnlyTask.description` + fallback) |
+| Custom statuses (e.g. `[/]`, `[-]`)                     | No (`[ ]` / `[x]` only) |           Toggle only            |                     Yes                     |
+| Completion / cancellation dates on toggle               |           No            |               Yes                |                     Yes                     |
+| Recurring task line generation                          |           No            |               Yes                |                     Yes                     |
+| Safe recursive completion skipping `DONE` / `CANCELLED` |       `DONE` only       |           `DONE` only            |            `DONE` & `CANCELLED`             |
 
 </div>
 

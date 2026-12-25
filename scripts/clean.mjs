@@ -22,7 +22,9 @@ const distArtifacts = ["dist"];
 function collectReleaseZips() {
   return fs
     .readdirSync(root, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && /^persian-tasks-.*\.zip$/.test(entry.name))
+    .filter(
+      (entry) => entry.isFile() && /^persian-tasks-.*\.zip$/.test(entry.name),
+    )
     .map((entry) => entry.name);
 }
 

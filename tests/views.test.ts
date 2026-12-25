@@ -13,12 +13,14 @@ import {
 } from "../src/constants";
 import PersianTasksPlugin, { SidebarView } from "../src/main";
 import { CommandRegistry, TaskIndex } from "../src/services";
+import { normalizeSidebarState } from "../src/templates/SidebarView/state";
 import type { Profile } from "../src/types";
 import { installObsidianDomHelpers } from "./helpers/dom";
 
 const mockState = vi.hoisted(() => ({
   confirmResult: true,
   notices: [] as string[],
+  apiVersionOk: true,
 }));
 
 vi.mock("obsidian", () => {
@@ -103,7 +105,7 @@ vi.mock("obsidian", () => {
     setTooltip: (el: HTMLElement, text: string) => {
       el.setAttribute("title", text);
     },
-    requireApiVersion: () => true,
+    requireApiVersion: () => mockState.apiVersionOk,
     prepareFuzzySearch: () => () => null,
   };
 });
@@ -171,6 +173,7 @@ beforeEach(() => {
   installObsidianDomHelpers();
   mockState.confirmResult = true;
   mockState.notices = [];
+  mockState.apiVersionOk = true;
 });
 
 it("registers only the sidebar command", () => {
@@ -186,6 +189,41 @@ it("registers only the sidebar command", () => {
   expect(registered.map((c) => c.id)).toEqual(["day"]);
   registry.destroy();
   expect(plugin.removeCommand).toHaveBeenCalledWith("day");
+
+  // Skips removeCommand on older Obsidian API versions without throwing.
+  mockState.apiVersionOk = false;
+  plugin.removeCommand.mockClear();
+  registry.init();
+  registry.destroy();
+  expect(plugin.removeCommand).not.toHaveBeenCalled();
+});
+
+it("normalizes persisted sidebar state safely", () => {
+  expect(normalizeSidebarState(null)).toEqual({
+    selected: "",
+    search: "",
+    searchOpen: false,
+    collapsed: [],
+    collapsedTasks: [],
+  });
+  expect(
+    normalizeSidebarState({
+      selected: "2026-12-25",
+      search: "report",
+      searchOpen: false,
+      collapsed: ["open", 42],
+      collapsedTasks: ["Daily/1405-10-04.md:0", null],
+    }),
+  ).toEqual({
+    selected: "2026-12-25",
+    search: "report",
+    searchOpen: true,
+    collapsed: ["open"],
+    collapsedTasks: ["Daily/1405-10-04.md:0"],
+  });
+  expect(
+    normalizeSidebarState({ selected: "not-a-date", search: 123 }).selected,
+  ).toBe("");
 });
 
 it("activates strictly in the right sidebar, avoids duplicates, and detaches legacy dashboard leaves", async () => {
@@ -207,6 +245,9 @@ it("activates strictly in the right sidebar, avoids duplicates, and detaches leg
   expect(workspace.getRightLeaf).toHaveBeenCalledTimes(1);
 
   host.onunload();
+  expect(workspace.detachLeavesOfType).not.toHaveBeenCalledWith(
+    SIDEBAR_VIEW_TYPE,
+  );
   expect(workspace.detachLeavesOfType).toHaveBeenCalledWith(
     LEGACY_DASHBOARD_VIEW_TYPE,
   );

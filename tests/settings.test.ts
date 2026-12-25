@@ -172,8 +172,12 @@ it("renders all settings on a single page without tabs and keeps a path draft ac
     "send",
     "message-circle",
   ]);
-  expect(enLinks[0].title).toBe("Plugin Documentation");
-  expect(enLinks[3].title).toBe("Obsidian Farsi Community");
+  expect(enLinks[0].getAttribute("aria-label")).toBe("Plugin Documentation");
+  expect(enLinks[1].getAttribute("aria-label")).toBe("Karfekr Website");
+  expect(enLinks[2].getAttribute("aria-label")).toBe("Karfekr Telegram Channel");
+  expect(enLinks[3].getAttribute("aria-label")).toBe(
+    "Obsidian Farsi Community",
+  );
   expect(root.querySelector(".pt-settings-tabs")).toBeNull();
   expect(root.querySelector('[role="group"]')).toBeNull();
   expect(controls.get("Language")?.options?.fa).toBe("Persian");
@@ -192,9 +196,12 @@ it("renders all settings on a single page without tabs and keeps a path draft ac
   const faLinks = Array.from(
     root.querySelectorAll<HTMLAnchorElement>(".pt-social-links a"),
   );
-  expect(faLinks[0].title).toBe("مستندات پلاگین و راهنمای استفاده");
-  expect(faLinks[1].title).toBe("وبسایت کارفکر");
-  expect(faLinks[3].title).toBe("جامعه‌ی فارسی ابسیدین");
+  expect(faLinks[0].getAttribute("aria-label")).toBe(
+    "مستندات پلاگین و راهنمای استفاده",
+  );
+  expect(faLinks[1].getAttribute("aria-label")).toBe("وبسایت کارفکر");
+  expect(faLinks[2].getAttribute("aria-label")).toBe("کانال تلگرام کارفکر");
+  expect(faLinks[3].getAttribute("aria-label")).toBe("جامعه‌ی فارسی ابسیدین");
   expect(root.querySelector(".pt-settings-tabs")).toBeNull();
 
   // Draft persists immediately after language change on the same page
@@ -244,7 +251,51 @@ it("shows the Calendar-managed banner directly below sync settings without tabs"
   expect(root.querySelector(".pt-settings-tabs")).toBeNull();
   expect(controls.get("Language")).toBeDefined();
   expect(controls.get("Use Persian Calendar profiles")).toBeDefined();
-  expect(root.querySelector(".pt-settings-banner")?.textContent).toContain(
-    "Turn off synchronization above",
+  expect(root.querySelector(".pt-settings-banner")?.textContent).toBe(
+    "Profiles are currently managed by Persian Calendar.",
   );
+});
+
+it("updates social link aria-labels on locale change and unsubscribes on hide and unload", () => {
+  installObsidianDomHelpers();
+  controls.clear();
+
+  const cleanups: Array<() => void> = [];
+  const plugin = new PersianTasksPlugin({} as App, {} as PluginManifest);
+  plugin.register = (cb: () => void) => {
+    cleanups.push(cb);
+  };
+  plugin.config.fa = false;
+  plugin.applyLocale();
+
+  const tab = new SettingsTab(plugin);
+  const root = document.createElement("div");
+  Object.assign(tab, { containerEl: root });
+
+  tab.display();
+  const firstLink = root.querySelector<HTMLAnchorElement>(".pt-social-links a");
+  expect(firstLink?.getAttribute("aria-label")).toBe("Plugin Documentation");
+
+  plugin.config.fa = true;
+  plugin.applyLocale();
+  expect(firstLink?.getAttribute("aria-label")).toBe(
+    "مستندات پلاگین و راهنمای استفاده",
+  );
+
+  tab.hide();
+  plugin.config.fa = false;
+  plugin.applyLocale();
+  expect(firstLink?.getAttribute("aria-label")).toBe(
+    "مستندات پلاگین و راهنمای استفاده",
+  );
+
+  // Re-display and verify plugin unload cleanup callback also unsubscribes
+  tab.display();
+  const secondLink =
+    root.querySelector<HTMLAnchorElement>(".pt-social-links a");
+  expect(secondLink?.getAttribute("aria-label")).toBe("Plugin Documentation");
+  for (const cleanup of cleanups) cleanup();
+  plugin.config.fa = true;
+  plugin.applyLocale();
+  expect(secondLink?.getAttribute("aria-label")).toBe("Plugin Documentation");
 });

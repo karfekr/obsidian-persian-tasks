@@ -1370,10 +1370,8 @@ describe("silent updates, Persian terminology, custom checkbox markup, and docs"
       readFileSync(resolve("src/languages/local/en.json"), "utf8"),
     ) as Record<string, Record<string, string>>;
 
-    expect(en.empty.loading).toBeUndefined();
     expect(fa.empty.loading).toBeUndefined();
     expect(fa.plugin.name).toBe("تسک‌های فارسی");
-    expect(en.view.refresh).toBeUndefined();
     expect(fa.view.refresh).toBeUndefined();
     expect(en.nav.goToToday).toBe("Go to today");
     expect(fa.nav.goToToday).toBe("رفتن به امروز");

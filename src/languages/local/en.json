@@ -68,11 +68,14 @@
     "createFailed": "Could not create the daily note."
   },
   "settings": {
+    "banner": {
+      "title": "For help, bug reports or feedback"
+    },
     "language": "Language",
     "english": "English",
     "persian": "Persian",
     "followCalendar": "Use Persian Calendar profiles",
-    "followCalendarDesc": "Automatically follow the active Persian Calendar profile. Local profiles are preserved.",
+    "followCalendarDesc": "Automatically follow the active Persian Calendar profile.",
     "profilesTitle": "Daily note profiles",
     "profilesDesc": "Each profile defines a daily folder and filename pattern. Paths stay ASCII and independent of UI language.",
     "newProfile": "New profile",
@@ -100,5 +103,11 @@
     "cancel": "Cancel",
     "noProfiles": "No local profiles yet. Add one to index your daily notes.",
     "calendarManaged": "Profiles are currently managed by Persian Calendar."
+  },
+  "links": {
+    "github": "Plugin Documentation",
+    "website": "Karfekr Website",
+    "channel": "Karfekr Telegram Channel",
+    "group": "Obsidian Farsi Community"
   }
 }

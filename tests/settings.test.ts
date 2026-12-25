@@ -150,6 +150,30 @@ it("renders all settings on a single page without tabs and keeps a path draft ac
 
   tab.display();
   expect(root.dir).toBe("ltr");
+  expect(root.firstElementChild?.classList.contains("pt-help-banner")).toBe(
+    true,
+  );
+  expect(root.querySelector(".pt-help-banner-title")?.textContent).toBe(
+    "For help, bug reports or feedback",
+  );
+  const enLinks = Array.from(
+    root.querySelectorAll<HTMLAnchorElement>(".pt-social-links a"),
+  );
+  expect(enLinks).toHaveLength(4);
+  expect(enLinks.map((a) => a.getAttribute("href"))).toEqual([
+    "https://github.com/karfekr/obsidian-persian-tasks",
+    "https://karfekr.ir",
+    "https://t.me/karfekr",
+    "https://t.me/ObsidianFarsi",
+  ]);
+  expect(enLinks.map((a) => a.getAttribute("data-icon"))).toEqual([
+    "github",
+    "brain",
+    "send",
+    "message-circle",
+  ]);
+  expect(enLinks[0].title).toBe("Plugin Documentation");
+  expect(enLinks[3].title).toBe("Obsidian Farsi Community");
   expect(root.querySelector(".pt-settings-tabs")).toBeNull();
   expect(root.querySelector('[role="group"]')).toBeNull();
   expect(controls.get("Language")?.options?.fa).toBe("Persian");
@@ -162,6 +186,15 @@ it("renders all settings on a single page without tabs and keeps a path draft ac
   expect(controls.get("Language")).toBeDefined();
   controls.get("Language")?.change?.("fa");
   expect(root.dir).toBe("rtl");
+  expect(root.querySelector(".pt-help-banner-title")?.textContent).toBe(
+    "برای راهنمایی، گزارش خطا یا بازخورد",
+  );
+  const faLinks = Array.from(
+    root.querySelectorAll<HTMLAnchorElement>(".pt-social-links a"),
+  );
+  expect(faLinks[0].title).toBe("مستندات پلاگین و راهنمای استفاده");
+  expect(faLinks[1].title).toBe("وبسایت کارفکر");
+  expect(faLinks[3].title).toBe("جامعه‌ی فارسی ابسیدین");
   expect(root.querySelector(".pt-settings-tabs")).toBeNull();
 
   // Draft persists immediately after language change on the same page

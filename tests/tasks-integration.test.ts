@@ -1386,7 +1386,13 @@ describe("silent updates, Persian terminology, custom checkbox markup, and docs"
 
     const checkNoTaskKar = (node: unknown, path: string) => {
       if (typeof node === "string") {
-        if (path === "settings.namePlaceholder") return;
+        if (
+          path === "settings.namePlaceholder" ||
+          path === "links.website" ||
+          path === "links.channel"
+        ) {
+          return;
+        }
         expect(node, path).not.toMatch(/کار/);
         return;
       }

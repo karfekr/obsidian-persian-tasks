@@ -116,3 +116,9 @@ export type SidebarViewState = {
   collapsed: string[];
   collapsedTasks: string[];
 };
+
+export type SocialLink = {
+  href: string;
+  title: string;
+  icon: string;
+};

@@ -10,6 +10,88 @@
   flex-wrap: wrap;
 }
 
+/* Animated help & feedback banner (matched from Persian Calendar) */
+.pt-help-banner {
+  position: relative;
+  overflow: hidden;
+  margin-block-end: var(--size-4-3);
+  padding: var(--size-4-3) var(--size-4-4);
+  text-align: center;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+}
+
+.pt-help-banner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--background-modifier-hover),
+    transparent
+  );
+  animation: pt-help-banner-shimmer 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pt-help-banner-shimmer {
+  0% {
+    left: -100%;
+  }
+
+  83% {
+    left: 150%;
+  }
+
+  100% {
+    left: 150%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-help-banner::after {
+    animation: none;
+  }
+}
+
+.pt-help-banner-title {
+  margin-block-end: var(--size-4-2);
+  font-weight: 600;
+}
+
+.pt-social-links {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.pt-social-links a {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  height: 30px;
+  justify-content: center;
+  opacity: 0.6;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease,
+    box-shadow 0.2s ease;
+  width: 30px;
+}
+
+.pt-social-links a:hover {
+  box-shadow: var(--shadow-l);
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
 .pt-settings-banner {
   display: flex;
   align-items: center;

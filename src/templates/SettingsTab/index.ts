@@ -1,5 +1,9 @@
 import { ButtonComponent, Notice, PluginSettingTab, Setting } from "obsidian";
-import { FolderSuggest, confirmAction } from "../../components";
+import {
+  FolderSuggest,
+  confirmAction,
+  renderSocialLinks,
+} from "../../components";
 import { DEFAULT_WEEK_CALCULATION, WEEK_CALCULATIONS } from "../../constants";
 import { getDirection, t } from "../../languages";
 import type PersianTasksPlugin from "../../main";
@@ -17,9 +21,14 @@ export class SettingsTab extends PluginSettingTab {
   editing?: Profile;
   draft: Profile = { name: "", folder: "", fa: true };
   private suggest?: FolderSuggest;
+  private cleanupBannerLinks?: () => void;
 
   constructor(public readonly host: PersianTasksPlugin) {
     super(host.app, host);
+    this.host.register?.(() => {
+      this.cleanupBannerLinks?.();
+      this.cleanupBannerLinks = undefined;
+    });
   }
 
   edit(profile?: Profile): void {
@@ -31,7 +40,25 @@ export class SettingsTab extends PluginSettingTab {
   hide(): void {
     this.suggest?.close();
     this.suggest = undefined;
+    this.cleanupBannerLinks?.();
+    this.cleanupBannerLinks = undefined;
     super.hide?.();
+  }
+
+  private renderBanner(container: HTMLElement): void {
+    const contentEl = container.createDiv({ cls: "pt-help-banner" });
+
+    contentEl.createDiv({
+      cls: "pt-help-banner-title",
+      text: t("settings.banner.title"),
+    });
+
+    this.cleanupBannerLinks?.();
+    renderSocialLinks(contentEl, {
+      registerCleanup: (cleanup) => {
+        this.cleanupBannerLinks = cleanup;
+      },
+    });
   }
 
   display(): void {
@@ -50,6 +77,7 @@ export class SettingsTab extends PluginSettingTab {
       this.display();
     };
 
+    this.renderBanner(container);
     this.renderGeneralSection(container, save);
     this.renderProfilesSection(container, save);
   }

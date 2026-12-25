@@ -1,4 +1,4 @@
-import type { PluginConfig } from "../types";
+import type { PluginConfig, SocialLink } from "../types";
 
 export const CALENDAR_PLUGIN_ID = "persian-calendar";
 export const TASKS_PLUGIN_ID = "obsidian-tasks-plugin";
@@ -36,6 +36,29 @@ export const GROUP_ICONS: Record<"open" | "completed", string> = {
 
 /** Maximum nesting levels given full guide width before tightening for narrow sidebars. */
 export const MAX_FULL_INDENT_DEPTH = 3;
+
+export const DEFAULT_SOCIAL_LINKS: SocialLink[] = [
+  {
+    href: "https://github.com/karfekr/obsidian-persian-tasks",
+    title: "links.github",
+    icon: "github",
+  },
+  {
+    href: "https://karfekr.ir",
+    title: "links.website",
+    icon: "brain",
+  },
+  {
+    href: "https://t.me/karfekr",
+    title: "links.channel",
+    icon: "send",
+  },
+  {
+    href: "https://t.me/ObsidianFarsi",
+    title: "links.group",
+    icon: "message-circle",
+  },
+];
 
 export function createDefaultConfig(): PluginConfig {
   return {

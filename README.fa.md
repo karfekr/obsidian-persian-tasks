@@ -4,6 +4,10 @@
 
 </div>
 
+<p align="center">
+  <img src="view.png" alt="پیش‌نمایش نوار کناری تسک‌های فارسی" />
+</p>
+
 <div dir="rtl" lang="fa">
 
 # تسک‌های فارسی برای ابسیدین

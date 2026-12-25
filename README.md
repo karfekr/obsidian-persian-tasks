@@ -4,6 +4,10 @@
 
 </div>
 
+<p align="center">
+  <img src="view.png" alt="Persian Tasks sidebar preview" />
+</p>
+
 # Persian Tasks for Obsidian
 
 A lightweight, standalone, daily-note-oriented task companion for [Obsidian](https://obsidian.md/) with optional integration with [Obsidian Tasks](https://github.com/obsidian-tasks-group/obsidian-tasks) and [Persian Calendar](https://github.com/karfekr/obsidian-persian-calendar). Available in Persian (RTL) and English (LTR).

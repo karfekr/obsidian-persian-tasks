@@ -3,11 +3,22 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "tsc && esbuild src/main.ts --bundle --external:obsidian --format=cjs --target=es2020 --outfile=main.js",
+    "clean": "node scripts/clean.mjs",
+    "sync-version": "node scripts/sync-version.mjs",
+    "dev": "node esbuild.config.mjs --watch",
+    "build:style": "node scripts/build-styles.mjs",
+    "build:style:dev": "node scripts/build-styles.mjs --dev",
+    "build:style:watch": "node scripts/build-styles.mjs --dev --watch",
+    "build:js": "node esbuild.config.mjs production",
+    "build:js:dev": "node esbuild.config.mjs",
+    "build": "node scripts/clean.mjs && tsc && node scripts/build-styles.mjs && node esbuild.config.mjs production",
+    "build:dev": "node scripts/clean.mjs && tsc && node scripts/build-styles.mjs --dev && node esbuild.config.mjs",
     "test": "vitest",
     "lint": "biome lint src tests",
+    "format": "prettier --write src tests",
+    "format:check": "prettier --check src tests",
     "typecheck": "tsc",
-    "package": "pnpm build && mkdir -p dist/persian-tasks && cp main.js manifest.json styles.css LICENSE THIRD-PARTY.txt dist/persian-tasks/ && cd dist && zip -q ../persian-tasks-1.0.0.zip persian-tasks/main.js persian-tasks/styles.css persian-tasks/manifest.json persian-tasks/LICENSE persian-tasks/THIRD-PARTY.txt"
+    "package": "node scripts/clean.mjs && tsc && node scripts/build-styles.mjs && node esbuild.config.mjs production && node scripts/package.mjs"
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",

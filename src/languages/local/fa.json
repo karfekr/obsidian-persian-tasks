@@ -1,0 +1,103 @@
+{
+  "plugin": {
+    "name": "تسک‌های فارسی"
+  },
+  "view": {
+    "day": "تسک‌های فارسی"
+  },
+  "command": {
+    "day": "باز کردن تسک‌های فارسی"
+  },
+  "nav": {
+    "previousDay": "روز قبل",
+    "nextDay": "روز بعد",
+    "goToToday": "رفتن به امروز",
+    "openDailyNote": "باز کردن یادداشت روزانه"
+  },
+  "toolbar": {
+    "search": "جستجوی تسک‌ها",
+    "searchPlaceholder": "جستجو در متن تسک‌ها",
+    "clearSearch": "پاک کردن جستجو",
+    "profile": "پروفایل"
+  },
+  "groups": {
+    "open": "باز",
+    "completed": "انجام‌شده"
+  },
+  "progress": {
+    "summary": "{done} / {total}"
+  },
+  "priority": {
+    "highest": "بالاترین اولویت",
+    "high": "اولویت بالا",
+    "medium": "اولویت متوسط",
+    "low": "اولویت پایین",
+    "lowest": "پایین‌ترین اولویت"
+  },
+  "task": {
+    "collapseSubtasks": "بستن زیرتسک‌ها",
+    "expandSubtasks": "باز کردن زیرتسک‌ها"
+  },
+  "empty": {
+    "noProfileTitle": "هنوز پروفایل‌ای تعریف نشده",
+    "noProfileDesc": "برای پیکربندی پروفایل‌های یادداشت روزانه، به تنظیمات آبسیدین ← تسک‌های فارسی بروید.",
+    "noTasksDayTitle": "تسکی برای این روز نیست",
+    "noTasksDayDesc": "تسک‌های خود را در یادداشت این روز بنویسید تا اینجا نمایش داده شوند.",
+    "noMatchesTitle": "تسکی پیدا نشد",
+    "noMatchesDesc": "متن هیچ تسکی با جستجوی شما مطابقت ندارد.",
+    "clearSearch": "پاک کردن جستجو",
+    "errorTitle": "برخی یادداشت‌ها خوانده نشدند",
+    "retry": "تلاش مجدد"
+  },
+  "modal": {
+    "cancel": "انصراف",
+    "confirm": "تأیید",
+    "createNoteTitle": "ساخت یادداشت روزانه؟",
+    "createNoteMessage": "این یادداشت روزانه هنوز وجود ندارد:\n{path}",
+    "createNoteConfirm": "ساخت یادداشت",
+    "removeProfileTitle": "حذف پروفایل",
+    "removeProfileMessage": "پروفایل «{name}» حذف شود؟ یادداشت‌های شما در خزانه بدون تغییر باقی می‌مانند.",
+    "removeProfileConfirm": "حذف"
+  },
+  "notice": {
+    "conflict": "ذخیره نشد. یادداشت را بررسی و دوباره تلاش کنید.",
+    "saveError": "ذخیره تنظیمات انجام نشد.",
+    "invalidProfile": "نام یکتا، الگوی پوشه مجزا و تاریخ معتبر انتخاب کنید.",
+    "folderConflict": "یک فایل یا پوشه مانع دسترسی به این مسیر است.",
+    "createFailed": "ساخت یادداشت روزانه انجام نشد."
+  },
+  "settings": {
+    "language": "زبان",
+    "english": "انگلیسی",
+    "persian": "فارسی",
+    "followCalendar": "استفاده از پروفایل‌های تقویم فارسی",
+    "followCalendarDesc": "پروفایل فعال تقویم فارسی دنبال می‌شود. پروفایل‌های محلی حفظ می‌شوند.",
+    "profilesTitle": "پروفایل‌های یادداشت روزانه",
+    "profilesDesc": "هر پروفایل الگوی پوشه و نام فایل خودش را دارد. مسیرها همیشه لاتین و مستقل از زبان هستند.",
+    "newProfile": "پروفایل جدید",
+    "editProfile": "ویرایش پروفایل",
+    "active": "فعال",
+    "select": "انتخاب",
+    "edit": "ویرایش",
+    "remove": "حذف پروفایل",
+    "name": "نام پروفایل",
+    "namePlaceholder": "کار، شخصی…",
+    "folder": "الگوی پوشه روزانه",
+    "folderDesc": "نشانه‌های تاریخ را داخل کروشه بگذارید، مانند Journal/[jYYYY]/[jMM].",
+    "format": "الگوی نام فایل",
+    "formatDesc": "از jYYYY-jMM-jDD یا YYYY-MM-DD بدون پسوند .md استفاده کنید. متن ثابت داخل کروشه.",
+    "weekCalculation": "شماره‌گذاری هفته",
+    "weekOptions": {
+      "jalali-first-week-start": "شمسی · اولین شنبه",
+      "jalali-first-day-of-year": "شمسی · روز اول",
+      "gregorian-first-week-start": "میلادی · اولین شنبه",
+      "gregorian-first-day-of-year": "میلادی · روز اول"
+    },
+    "previewInvalid": "تاریخ کامل شمسی یا میلادی را در مسیر و نام فایل وارد کنید.",
+    "saveChanges": "ذخیره تغییرات",
+    "addAndActivate": "افزودن و فعال‌سازی",
+    "cancel": "انصراف",
+    "noProfiles": "هنوز پروفایل محلی ندارید. برای پروفایل‌سازی یادداشت‌ها یکی اضافه کنید.",
+    "calendarManaged": "پروفایل‌ها از تقویم فارسی خوانده می‌شوند."
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "plugin": {
+    "name": "Persian Tasks"
+  },
+  "view": {
+    "day": "Persian Tasks",
+    "refresh": "Refresh tasks"
+  },
+  "command": {
+    "day": "Open Persian Tasks"
+  },
+  "nav": {
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
+    "openDailyNote": "Open daily note"
+  },
+  "toolbar": {
+    "search": "Search tasks",
+    "searchPlaceholder": "Search task text…",
+    "clearSearch": "Clear search",
+    "profile": "Profile"
+  },
+  "groups": {
+    "open": "Open",
+    "completed": "Completed"
+  },
+  "progress": {
+    "summary": "{done} / {total}"
+  },
+  "priority": {
+    "highest": "Highest priority",
+    "high": "High priority",
+    "medium": "Medium priority",
+    "low": "Low priority",
+    "lowest": "Lowest priority"
+  },
+  "task": {
+    "collapseSubtasks": "Collapse subtasks",
+    "expandSubtasks": "Expand subtasks"
+  },
+  "empty": {
+    "noProfileTitle": "No daily profile yet",
+    "noProfileDesc": "Open Obsidian Settings → Persian Tasks to configure a daily note profile.",
+    "noTasksDayTitle": "No tasks for this day",
+    "noTasksDayDesc": "Add Markdown tasks in this day's note to see them here.",
+    "noMatchesTitle": "No matching tasks",
+    "noMatchesDesc": "No task content matches your search.",
+    "clearSearch": "Clear search",
+    "loading": "Indexing daily notes…",
+    "errorTitle": "Some notes could not be read",
+    "retry": "Retry"
+  },
+  "modal": {
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "createNoteTitle": "Create daily note?",
+    "createNoteMessage": "This daily note does not exist yet:\n{path}",
+    "createNoteConfirm": "Create note",
+    "removeProfileTitle": "Remove profile",
+    "removeProfileMessage": "Remove “{name}”? Your notes will remain untouched in the vault.",
+    "removeProfileConfirm": "Remove"
+  },
+  "notice": {
+    "conflict": "Could not save. Check the note and retry.",
+    "saveError": "Could not save settings.",
+    "invalidProfile": "Choose a unique name, an unused folder pattern, and a valid date format.",
+    "folderConflict": "A file or folder blocks this daily note path.",
+    "createFailed": "Could not create the daily note."
+  },
+  "settings": {
+    "language": "Language",
+    "english": "English",
+    "persian": "Persian",
+    "followCalendar": "Use Persian Calendar profiles",
+    "followCalendarDesc": "Automatically follow the active Persian Calendar profile. Local profiles are preserved.",
+    "profilesTitle": "Daily note profiles",
+    "profilesDesc": "Each profile defines a daily folder and filename pattern. Paths stay ASCII and independent of UI language.",
+    "newProfile": "New profile",
+    "editProfile": "Edit profile",
+    "active": "Active",
+    "select": "Select",
+    "edit": "Edit",
+    "remove": "Remove profile",
+    "name": "Profile name",
+    "namePlaceholder": "Work, Personal…",
+    "folder": "Daily folder pattern",
+    "folderDesc": "Put date tokens inside brackets, e.g. Journal/[jYYYY]/[jMM].",
+    "format": "Filename pattern",
+    "formatDesc": "Use jYYYY-jMM-jDD or YYYY-MM-DD without .md. Put literal text inside brackets.",
+    "weekCalculation": "Week numbering",
+    "weekOptions": {
+      "jalali-first-week-start": "Jalali · first Saturday",
+      "jalali-first-day-of-year": "Jalali · first day",
+      "gregorian-first-week-start": "Gregorian · first Saturday",
+      "gregorian-first-day-of-year": "Gregorian · first day"
+    },
+    "previewInvalid": "Use a complete Jalali or Gregorian date across the folder and filename.",
+    "saveChanges": "Save changes",
+    "addAndActivate": "Add and activate",
+    "cancel": "Cancel",
+    "noProfiles": "No local profiles yet. Add one to index your daily notes.",
+    "calendarManaged": "Profiles are currently managed by Persian Calendar."
+  }
+}

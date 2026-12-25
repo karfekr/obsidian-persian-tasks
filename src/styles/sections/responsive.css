@@ -1,0 +1,145 @@
+/* Container-query responsive rules adapted to actual sidebar width
+ * (audited across ~500px, ~400px, ~300px, ~250px, and ~200px). */
+
+@container pt-view (max-width: 360px) {
+  .pt-topbar {
+    padding-inline: var(--size-4-2);
+    gap: var(--size-4-1);
+  }
+
+  .pt-datebar {
+    gap: 4px;
+    padding-inline: var(--size-4-2);
+  }
+
+  .pt-date-header {
+    padding-inline: var(--size-4-1);
+    font-size: var(--font-ui-smaller);
+  }
+
+  .pt-task-children {
+    margin-inline-start: 11px;
+    padding-inline-start: 7px;
+  }
+
+  .pt-task-children--deep {
+    margin-inline-start: 6px;
+    padding-inline-start: 5px;
+  }
+}
+
+@container pt-view (max-width: 280px) {
+  .pt-datebar {
+    gap: 2px;
+    padding-inline: var(--size-4-1);
+  }
+
+  .pt-datebar__arrow {
+    inline-size: 24px;
+    block-size: 24px;
+  }
+
+  .pt-datebar__arrow .svg-icon {
+    inline-size: var(--pt-icon-sm);
+    block-size: var(--pt-icon-sm);
+  }
+
+  .pt-date-header {
+    block-size: 24px;
+    padding-inline: 2px;
+  }
+
+  .pt-list {
+    padding-inline: 2px;
+  }
+
+  .pt-group__header {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+
+  .pt-row {
+    gap: 6px;
+    padding: 5px 6px;
+  }
+
+  .pt-row__text {
+    font-size: var(--font-ui-smaller);
+    line-height: 1.4;
+  }
+
+  .pt-row__collapse {
+    inline-size: 18px;
+    block-size: 18px;
+  }
+
+  .pt-task-children {
+    margin-inline-start: 8px;
+    padding-inline-start: 5px;
+  }
+
+  .pt-task-children--deep {
+    margin-inline-start: 5px;
+    padding-inline-start: 4px;
+  }
+}
+
+@container pt-view (max-width: 220px) {
+  .pt-topbar {
+    padding-inline: var(--size-4-1);
+  }
+
+  .pt-icon-btn {
+    inline-size: 24px;
+    block-size: 24px;
+  }
+
+  .pt-datebar {
+    gap: 2px;
+    padding-inline: 2px;
+  }
+
+  .pt-datebar__arrow {
+    inline-size: 22px;
+    block-size: 22px;
+  }
+
+  .pt-date-header {
+    block-size: 22px;
+    padding-inline: 2px;
+    font-size: 11px;
+  }
+
+  .pt-progress {
+    padding-inline: var(--size-4-1);
+  }
+
+  .pt-progress__label {
+    display: none;
+  }
+
+  .pt-search-tray {
+    padding-inline: var(--size-4-1);
+  }
+
+  .pt-row {
+    gap: 5px;
+    padding: 4px 5px;
+  }
+
+  .pt-root .pt-check {
+    margin-block-start: 2px;
+  }
+
+  .pt-row__collapse {
+    inline-size: 16px;
+    block-size: 16px;
+  }
+
+  .pt-group__count {
+    padding-inline: 5px;
+    block-size: 16px;
+    line-height: 16px;
+    font-size: 10px;
+  }
+}

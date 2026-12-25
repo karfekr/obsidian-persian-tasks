@@ -1,0 +1,184 @@
+.pt-settings {
+  text-align: start;
+}
+
+.pt-settings .setting-item-info {
+  text-align: start;
+}
+
+.pt-settings .setting-item-control {
+  flex-wrap: wrap;
+}
+
+.pt-settings-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  margin-block-start: var(--size-4-4);
+  padding: var(--size-4-3) var(--size-4-4);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+}
+
+.pt-settings-banner__icon {
+  display: inline-flex;
+  color: var(--text-accent);
+  flex-shrink: 0;
+}
+
+.pt-settings-banner__icon .svg-icon {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.pt-settings-section-header {
+  margin-block: var(--size-4-5) var(--size-4-3);
+  padding-block-start: var(--size-4-4);
+  border-block-start: 1px solid var(--background-modifier-border);
+}
+
+.pt-settings-section-header h3 {
+  margin: 0 0 var(--size-4-1);
+}
+
+.pt-settings-section-desc {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.pt-settings-empty {
+  padding: var(--size-4-4);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  margin-block-end: var(--size-4-4);
+}
+
+.pt-profile-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  margin-block-end: var(--size-4-4);
+}
+
+.pt-profile-card {
+  flex-wrap: wrap;
+  gap: var(--size-4-2);
+  padding: var(--size-4-3);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+}
+
+.pt-profile-card > .setting-item-info {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.pt-profile-card .setting-item-name,
+.pt-profile-card .setting-item-description {
+  overflow-wrap: anywhere;
+}
+
+.pt-profile-card--active {
+  border-color: var(--interactive-accent);
+  background: color-mix(
+    in srgb,
+    var(--interactive-accent) 6%,
+    var(--background-secondary)
+  );
+}
+
+.pt-profile-editor {
+  padding: var(--size-4-4);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+}
+
+.pt-profile-editor__title {
+  margin: 0 0 var(--size-4-2);
+  font-size: var(--font-ui-medium);
+}
+
+.pt-profile-editor input[placeholder="Journal/[jYYYY]/[jMM]"],
+.pt-profile-editor input[placeholder="jYYYY-jMM-jDD"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+}
+
+.pt-preview-box {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  margin-block: var(--size-4-3);
+  padding: var(--size-4-2) var(--size-4-3);
+  border-radius: var(--radius-s);
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  font-size: var(--font-ui-smaller);
+  min-inline-size: 0;
+}
+
+.pt-preview-box__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.pt-preview-box__icon .svg-icon {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.pt-preview-box__text {
+  overflow-wrap: anywhere;
+}
+
+.pt-preview-box.is-valid {
+  border-color: color-mix(
+    in srgb,
+    var(--text-success) 45%,
+    var(--background-modifier-border)
+  );
+}
+
+.pt-preview-box.is-valid .pt-preview-box__icon {
+  color: var(--text-success);
+}
+
+.pt-preview-box.is-valid .pt-preview-box__text {
+  font-family: var(--font-monospace);
+  color: var(--text-normal);
+}
+
+.pt-preview-box.is-invalid {
+  border-color: color-mix(
+    in srgb,
+    var(--text-error) 45%,
+    var(--background-modifier-border)
+  );
+}
+
+.pt-preview-box.is-invalid .pt-preview-box__icon {
+  color: var(--text-error);
+}
+
+.pt-preview-box.is-invalid .pt-preview-box__text {
+  color: var(--text-error);
+}
+
+.pt-profile-editor__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--size-4-2);
+  margin-block-start: var(--size-4-2);
+}

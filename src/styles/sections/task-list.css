@@ -1,0 +1,466 @@
+.pt-list {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  padding: var(--size-4-2) var(--size-4-1) var(--size-4-4);
+}
+
+/* Airy borderless collapsible groups (Open / Completed) */
+.pt-group {
+  margin-block-end: var(--size-4-2);
+  min-inline-size: 0;
+}
+
+.pt-group:last-child {
+  margin-block-end: 0;
+}
+
+.pt-group__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: auto;
+  min-block-size: 28px;
+  padding: 2px var(--size-4-2);
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold, 600);
+  text-align: start;
+  transition:
+    background-color var(--pt-transition),
+    color var(--pt-transition);
+}
+
+.pt-group__header:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.pt-group__chevron {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-faint);
+  transition: transform var(--pt-transition);
+  flex-shrink: 0;
+}
+
+.pt-group__chevron .svg-icon {
+  inline-size: 13px;
+  block-size: 13px;
+}
+
+.pt-root[dir="ltr"] .pt-group:not(.pt-group--collapsed) .pt-group__chevron {
+  transform: rotate(90deg);
+}
+
+.pt-root[dir="rtl"] .pt-group:not(.pt-group--collapsed) .pt-group__chevron {
+  transform: rotate(-90deg);
+}
+
+.pt-group__icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.pt-group__icon .svg-icon {
+  inline-size: var(--pt-icon-sm);
+  block-size: var(--pt-icon-sm);
+}
+
+.pt-group__title {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pt-group__count {
+  margin-inline-start: auto;
+  padding-inline: 6px;
+  block-size: 18px;
+  line-height: 18px;
+  border-radius: 999px;
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-medium, 500);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.pt-group__body {
+  padding-block-start: 2px;
+  min-inline-size: 0;
+}
+
+/* Nested task hierarchy & smooth collapse animation */
+.pt-task-node {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.pt-task-node + .pt-task-node::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(var(--size-4-2) + 24px);
+  inset-inline-end: var(--size-4-2);
+  block-size: 1px;
+  background: var(--background-modifier-border);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.pt-task-node--nested + .pt-task-node--nested::before {
+  display: none;
+}
+
+.pt-task-children-wrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--pt-transition),
+    opacity var(--pt-transition);
+}
+
+.pt-task-children-wrap.is-collapsed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.pt-task-children-inner {
+  overflow: hidden;
+  min-inline-size: 0;
+}
+
+.pt-task-children {
+  margin-inline-start: 14px;
+  padding-inline-start: 8px;
+  border-inline-start: 1px solid var(--background-modifier-border);
+  min-inline-size: 0;
+}
+
+/* Tighten indentation past depth 3 so deeply nested tasks stay readable in narrow sidebars. */
+.pt-task-children--deep {
+  margin-inline-start: 8px;
+  padding-inline-start: 6px;
+}
+
+/* Task rows: checkbox + content stay aligned across all tasks; chevron at inline-end */
+.pt-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--size-4-2);
+  padding: 6px var(--size-4-2);
+  margin-block: 1px;
+  border-radius: var(--radius-s);
+  min-inline-size: 0;
+  transition: background-color var(--pt-transition);
+}
+
+.pt-row--parent {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.pt-row:hover,
+.pt-row:focus-within {
+  background: var(--background-modifier-hover);
+}
+
+/* Ancestor row kept solely for hierarchy context during search */
+.pt-row--context {
+  opacity: 0.72;
+}
+
+.pt-row__content {
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pt-row__text {
+  min-inline-size: 0;
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  transition: color var(--pt-transition);
+}
+
+.pt-row__text--done {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-faint);
+}
+
+/* Reusable custom circular checkbox with integrated priority border.
+ * Uses a semantic native <input type="checkbox"> visually hidden over the circle
+ * for full keyboard navigation, focus handling, and screen-reader support.
+ * Scoped above Obsidian's input[type="checkbox"] rules (specificity 0,1,1) so
+ * inherited position/margin/padding/size/border/pseudo-element rules cannot
+ * push the hidden input into flex flow or compress the circular box. */
+.pt-root .pt-check {
+  --pt-check-size: 16px;
+  --pt-check-border-color: var(--checkbox-border-color, var(--text-faint));
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--pt-check-size);
+  height: var(--pt-check-size);
+  min-width: var(--pt-check-size);
+  min-height: var(--pt-check-size);
+  max-width: var(--pt-check-size);
+  max-height: var(--pt-check-size);
+  aspect-ratio: 1 / 1;
+  margin: 3px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  flex: 0 0 var(--pt-check-size);
+  flex-shrink: 0;
+  line-height: 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pt-check--priority-highest {
+  --pt-priority-color: var(--color-red);
+}
+
+.pt-check--priority-high {
+  --pt-priority-color: var(--color-orange);
+}
+
+.pt-check--priority-medium {
+  --pt-priority-color: var(--color-yellow);
+}
+
+.pt-check--priority-low {
+  --pt-priority-color: var(--color-blue);
+}
+
+.pt-check--priority-lowest {
+  --pt-priority-color: var(--color-cyan);
+}
+
+.pt-check[data-priority] {
+  --pt-check-border-color: var(--pt-priority-color);
+}
+
+.pt-root .pt-check > input[type="checkbox"].pt-check__input,
+.pt-root .pt-check > input[type="checkbox"].pt-check__input:checked,
+.pt-root .pt-check > input[type="checkbox"].pt-check__input:hover,
+.pt-root .pt-check > input[type="checkbox"].pt-check__input:focus,
+.pt-root .pt-check > input[type="checkbox"].pt-check__input:focus-visible,
+.pt-root .pt-check > input[type="checkbox"].pt-check__input:active {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  margin-inline: 0;
+  margin-block: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  outline: none;
+  filter: none;
+  appearance: none;
+  -webkit-appearance: none;
+  opacity: 0;
+  cursor: inherit;
+  flex-shrink: 0;
+}
+
+.pt-root .pt-check > input[type="checkbox"].pt-check__input::before,
+.pt-root .pt-check > input[type="checkbox"].pt-check__input::after,
+.pt-root .pt-check > input[type="checkbox"].pt-check__input:checked::before,
+.pt-root .pt-check > input[type="checkbox"].pt-check__input:checked::after {
+  content: none;
+  display: none;
+}
+
+.pt-root .pt-check__box {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--pt-check-size);
+  height: var(--pt-check-size);
+  min-width: var(--pt-check-size);
+  min-height: var(--pt-check-size);
+  max-width: var(--pt-check-size);
+  max-height: var(--pt-check-size);
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  padding: 0;
+  flex: 0 0 var(--pt-check-size);
+  flex-shrink: 0;
+  line-height: 0;
+  border-radius: 50%;
+  border: 1.75px solid var(--pt-check-border-color);
+  background: transparent;
+  color: var(--text-on-accent);
+  pointer-events: none;
+  transition:
+    background-color var(--pt-transition),
+    border-color var(--pt-transition),
+    color var(--pt-transition),
+    transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pt-root .pt-check__mark {
+  display: block;
+  width: 10px;
+  height: 10px;
+  min-width: 10px;
+  min-height: 10px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  transform: scale(0.55);
+  transition:
+    opacity var(--pt-transition),
+    transform var(--pt-transition);
+}
+
+/* Hover, pressed, and focus-visible feedback */
+.pt-check:hover .pt-check__box {
+  background: color-mix(in srgb, var(--pt-check-border-color) 12%, transparent);
+}
+
+.pt-check:active .pt-check__box {
+  transform: scale(0.9);
+}
+
+.pt-check__input:focus-visible + .pt-check__box {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+}
+
+/* Checked state: neutral tasks fill with accent; priority tasks keep their
+ * colored circular border with a subtle tinted fill and high-contrast mark. */
+.pt-check__input:checked + .pt-check__box {
+  border-color: var(--interactive-accent);
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.pt-check__input:checked + .pt-check__box .pt-check__mark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.pt-check:hover:not([data-priority]) .pt-check__box {
+  border-color: var(--text-muted);
+}
+
+.pt-check[data-priority] .pt-check__input:checked + .pt-check__box {
+  border-color: var(--pt-priority-color);
+  background: color-mix(in srgb, var(--pt-priority-color) 16%, transparent);
+  color: color-mix(in srgb, var(--pt-priority-color) 82%, var(--text-normal));
+}
+
+.pt-check[data-priority]:hover .pt-check__input:checked + .pt-check__box {
+  background: color-mix(in srgb, var(--pt-priority-color) 24%, transparent);
+}
+
+.pt-check__input:disabled {
+  cursor: default;
+}
+
+/* Compact inline-end collapse chevron shown only on tasks with subtasks */
+.pt-row__collapse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  inline-size: 20px;
+  block-size: 20px;
+  margin-block-start: 1px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-faint);
+  flex-shrink: 0;
+  transition:
+    transform var(--pt-transition),
+    color var(--pt-transition),
+    background-color var(--pt-transition);
+}
+
+.pt-row__collapse:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+.pt-row__collapse .svg-icon {
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+.pt-root[dir="ltr"] .pt-row__collapse:not(.pt-row__collapse--collapsed) {
+  transform: rotate(90deg);
+}
+
+.pt-root[dir="rtl"] .pt-row__collapse:not(.pt-row__collapse--collapsed) {
+  transform: rotate(-90deg);
+}
+
+/* Multiline task description beneath the task title */
+.pt-row__desc {
+  min-inline-size: 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pt-row__desc.markdown-rendered {
+  padding: 0;
+  white-space: normal;
+}
+
+.pt-row__desc.markdown-rendered p {
+  margin: 0;
+}
+
+.pt-row__desc.markdown-rendered p + p {
+  margin-block-start: 4px;
+}
+
+.pt-row__desc.markdown-rendered a {
+  color: var(--text-accent);
+}
+
+.pt-row__desc.markdown-rendered code {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}

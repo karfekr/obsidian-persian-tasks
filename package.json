@@ -19,6 +19,7 @@
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "typecheck": "tsc",
+    "validate:release": "node scripts/validate-release.mjs",
     "package": "node scripts/clean.mjs && tsc && node scripts/build-styles.mjs && node esbuild.config.mjs production && node scripts/package.mjs"
   },
   "dependencies": {

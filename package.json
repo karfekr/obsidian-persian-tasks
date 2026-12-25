@@ -15,7 +15,7 @@
     "build": "node scripts/clean.mjs && tsc && node scripts/build-styles.mjs && node esbuild.config.mjs production",
     "build:dev": "node scripts/clean.mjs && tsc && node scripts/build-styles.mjs --dev && node esbuild.config.mjs",
     "test": "vitest",
-    "lint": "biome lint src tests",
+    "lint": "eslint .",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "typecheck": "tsc",
@@ -27,9 +27,12 @@
     "persian-date-engine": "^1.0.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
     "@types/jsdom": "^30.0.0",
     "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "globals": "^17.15.1",
     "jsdom": "^31.3.0",
     "obsidian": "^1.16.0",
     "oxfmt": "^0.84.0",

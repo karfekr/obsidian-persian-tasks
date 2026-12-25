@@ -230,7 +230,6 @@ export default class PersianTasksPlugin extends Plugin {
     this.cleanupLocale = undefined;
     this.index.destroy();
     this.views.clear();
-    this.app.workspace.detachLeavesOfType(SIDEBAR_VIEW_TYPE);
     this.detachLegacyViews();
   }
 }

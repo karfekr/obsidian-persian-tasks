@@ -206,7 +206,6 @@ it("activates strictly in the right sidebar, avoids duplicates, and detaches leg
   expect(workspace.getRightLeaf).toHaveBeenCalledTimes(1);
 
   host.onunload();
-  expect(workspace.detachLeavesOfType).toHaveBeenCalledWith(SIDEBAR_VIEW_TYPE);
   expect(workspace.detachLeavesOfType).toHaveBeenCalledWith(
     LEGACY_DASHBOARD_VIEW_TYPE,
   );

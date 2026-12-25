@@ -103,6 +103,7 @@ vi.mock("obsidian", () => {
     setTooltip: (el: HTMLElement, text: string) => {
       el.setAttribute("title", text);
     },
+    requireApiVersion: () => true,
     prepareFuzzySearch: () => () => null,
   };
 });

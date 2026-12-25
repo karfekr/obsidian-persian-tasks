@@ -345,15 +345,16 @@ export function queryTasksForFile(
     const querySource = `ignore global query\npath includes ${path}`;
     const results = api.queryTasks(querySource, path);
     if (!Array.isArray(results)) return undefined;
-    return results.filter(
-      (item): item is TasksReadOnlyTask =>
-        item !== null &&
-        typeof item === "object" &&
-        item.path === path &&
-        typeof item.lineNumber === "number" &&
-        Number.isInteger(item.lineNumber) &&
-        typeof item.originalMarkdown === "string",
-    );
+    return results.filter((item: unknown): item is TasksReadOnlyTask => {
+      if (item === null || typeof item !== "object") return false;
+      const candidate = item as Record<string, unknown>;
+      return (
+        candidate.path === path &&
+        typeof candidate.lineNumber === "number" &&
+        Number.isInteger(candidate.lineNumber) &&
+        typeof candidate.originalMarkdown === "string"
+      );
+    });
   } catch {
     return undefined;
   }

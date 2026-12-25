@@ -66,10 +66,18 @@ vi.mock("obsidian", () => {
       cb(this);
       return this;
     }
-    addButton = this.addText;
-    addExtraButton = this.addText;
-    addToggle = this.addText;
-    addDropdown = this.addText;
+    addButton(cb: (c: Setting) => void) {
+      return this.addText(cb);
+    }
+    addExtraButton(cb: (c: Setting) => void) {
+      return this.addText(cb);
+    }
+    addToggle(cb: (c: Setting) => void) {
+      return this.addText(cb);
+    }
+    addDropdown(cb: (c: Setting) => void) {
+      return this.addText(cb);
+    }
   }
 
   class ButtonComponent {
@@ -131,7 +139,8 @@ it("renders all settings on a single page without tabs and keeps a path draft ac
   plugin.config.profiles = [original];
   plugin.config.fa = false;
   plugin.applyLocale();
-  plugin.index.reset = vi.fn();
+  const resetSpy = vi.fn();
+  plugin.index.reset = resetSpy;
   const saved = vi.fn(async () => {});
   plugin.saveData = saved;
 
@@ -172,9 +181,7 @@ it("renders all settings on a single page without tabs and keeps a path draft ac
     active: 0,
     profiles: [{ ...original, folder: "Journal/[jYYYY]" }],
   });
-  expect(plugin.index.reset).toHaveBeenLastCalledWith(
-    plugin.config.profiles[0],
-  );
+  expect(resetSpy).toHaveBeenLastCalledWith(plugin.config.profiles[0]);
 });
 
 it("shows the Calendar-managed banner directly below sync settings without tabs", () => {

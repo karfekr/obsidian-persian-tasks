@@ -26,7 +26,7 @@ export class SettingsStore {
   ) {}
 
   save(config: PluginConfig): Promise<void> {
-    const snapshot: PluginConfig = JSON.parse(JSON.stringify(config));
+    const snapshot = JSON.parse(JSON.stringify(config)) as PluginConfig;
     const task = this.pending
       ? this.pending.then(() => this.persist(snapshot))
       : this.persist(snapshot);

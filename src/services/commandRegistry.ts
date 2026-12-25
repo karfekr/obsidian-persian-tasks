@@ -1,4 +1,4 @@
-import type { Command, Plugin } from "obsidian";
+import { type Command, type Plugin, requireApiVersion } from "obsidian";
 import { onLocaleChange, t } from "../languages";
 
 export type CommandActions = {
@@ -36,11 +36,14 @@ export class CommandRegistry {
   }
 
   private unregisterAll(): void {
-    const remove = (
-      this.plugin as Plugin & { removeCommand?: (id: string) => void }
-    ).removeCommand;
-    if (typeof remove === "function") {
-      for (const id of this.commandIds) remove.call(this.plugin, id);
+    if (
+      typeof requireApiVersion === "function" &&
+      requireApiVersion("1.7.2") &&
+      typeof this.plugin.removeCommand === "function"
+    ) {
+      for (const id of this.commandIds) {
+        this.plugin.removeCommand(id);
+      }
     }
     this.commandIds = [];
   }

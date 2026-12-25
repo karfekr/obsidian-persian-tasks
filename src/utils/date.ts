@@ -79,7 +79,7 @@ export function normalizeSearchText(value: string): string {
     .replace(/أ|إ|ٱ/g, "ا")
     .replace(/ؤ/g, "و")
     .replace(/ئ/g, "ی")
-    .replace(/[\u0640\u064B-\u065F\u0670]/g, "")
+    .replace(/\u0640|\p{M}/gu, "")
     .replace(/\u200C/g, " ")
     .replace(/\s+/g, " ")
     .trim()
